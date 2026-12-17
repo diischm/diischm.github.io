@@ -24,8 +24,8 @@ h1{font-size:clamp(37px,5.3vw,104px)}h2{font-size:clamp(35px,4.6vw,88px)}
 p{margin:0;max-width:33em}a{color:inherit}
 dt,time,.m{font-size:16px}.mute{color:var(--mute)}
 .btn{display:inline-flex;align-items:center;min-height:56px;padding:0;border:0;background:none;color:var(--mute);font:800 clamp(24px,2.3vw,42px)/1.1 Archivo,Arial,sans-serif;font-stretch:118%;letter-spacing:-.015em;text-decoration:none;cursor:pointer}
-.btn.w{color:var(--fg)}.btn span{border-bottom:1px solid #8b8e96;padding-bottom:5px}.btn::after{content:"→";margin:-8px 0 0 .4em;font-weight:600;transition:transform .2s}
-@media(hover:hover){.btn:hover::after,a.row:hover em{transform:translateX(7px)}}.row em{transition:transform .2s}
+.btn.w{color:var(--fg)}.btn span{border-bottom:1px solid #8b8e96;padding-bottom:5px;position:relative}.btn span::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--fg);transform:scaleX(0);transform-origin:left;transition:transform .35s ease}.btn:focus-visible span::after{transform:scaleX(1)}
+@media(hover:hover){a.row:hover em{transform:translateX(7px)}.btn:hover span::after{transform:scaleX(1)}}.row em{transition:transform .2s}
 .btns{display:flex;flex-wrap:wrap;gap:4px clamp(24px,2.6vw,44px);align-items:center}
 :focus-visible{outline:2px solid var(--fg);outline-offset:4px}
 main{display:grid;grid-template-columns:minmax(0,55fr) minmax(0,45fr)}
@@ -103,9 +103,9 @@ h1.end .cur::after{animation:cu 1.1s steps(1) infinite}@keyframes cu{50%{opacity
 #txt section+section{margin:0 16px 60px;border:1px solid #1b1f28;transition:border-color .4s}#txt section+section.on{border-color:#3a3f4b}
 #txt section+section::before{display:none}
 .t{position:static;min-height:0;width:100%;gap:22px;padding:24px 20px}section+section .t{padding:78px 20px 30px}
-h2{font-size:clamp(26px,8vw,44px)}dl div{grid-template-columns:84px minmax(0,1fr);gap:12px}.row b{font-size:17px}.btns{flex-direction:column;align-items:flex-start}
+h2{font-size:clamp(26px,8vw,44px)}dl div{grid-template-columns:84px minmax(0,1fr);gap:12px}.row b{font-size:17px}.btns{flex-direction:column}
 dl div,dl div:last-child,.row,.rows .row:last-child{border:0}dl div{padding:7px 0}.row{padding:10px 0}div.row{grid-template-columns:minmax(0,1fr) auto}div.row>span{display:none}.row{column-gap:14px}.row b{font-size:16px}
-.dn{position:static;align-self:flex-start;margin-top:12px}
+.dn{position:static;align-self:center;margin-top:12px}.btns{align-items:center}#plug{align-self:center!important}#links p{text-align:center}
 .mh{display:block;position:absolute;top:0;left:0;right:0;height:62px}
 .mh b{position:absolute;left:20px;top:0;line-height:62px;font-size:16px;font-weight:600;color:#757b88;transition:color .3s}.on .mh b{color:var(--fg)}
 .mh svg{position:absolute;right:-17px;top:-60px;width:230px;height:132px;display:block;overflow:visible;pointer-events:none}
@@ -166,7 +166,7 @@ lg.innerHTML=`<path class="edge"/><path class="cb"/><g><circle r="40" fill="tran
 const loose=v=>{lg.style.display=v<.02?'none':'';if(v<.02)return;const[x,y]=pos,a=lg.children,s=swx(4)+8,g=gap+36,d=`M${s} ${SW+30}V${g-12}Q${s} ${g} ${s-12} ${g}H44Q32 ${g} 32 ${g+12}V540C32 ${Math.max(660,y+40)} ${x-80} ${y+(docked?0:26)} ${x-20} ${y}`;
  for(const p of[a[0],a[1]]){p.setAttribute('d',d);const l=p.getTotalLength();p.style.strokeDasharray=l+' '+l;p.style.strokeDashoffset=l*(1-v)}
  a[2].style.display=v>.97?'':'none';a[2].setAttribute('transform',`translate(${x} ${y})`)};
-const dockIt=()=>{if(docked)return;docked=1;want=[...dock];setTimeout(()=>{$('#u-you').classList.add('lit');$('#youl').textContent='you';el('you').querySelector('.mh b').textContent='you';const f=$('#plug').matches(':focus-visible');el('you').classList.add('done');if(f)$('#links a').focus({preventScroll:true});$('#say').textContent='Email is the fastest way to reach me.'},still?0:380);kick()};
+const dockIt=()=>{if(docked)return;docked=1;want=[...dock];setTimeout(()=>{$('#u-you').classList.add('lit');$('#youl').textContent='you';el('you').querySelector('.mh b').textContent='you';const f=$('#plug').matches(':focus-visible');el('you').classList.add('done');if(f)$('#links a').focus({preventScroll:true});$('#say').textContent='Email is the fastest way to reach me.';requestAnimationFrame(()=>scrollTo({top:document.documentElement.scrollHeight,behavior:still?'auto':'smooth'}))},still?0:380);kick()};
 $('#plug').onclick=dockIt;
 const pt=e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());return[p.x,p.y]};
 lg.onpointerdown=e=>{if(docked)return;drag=1;lg.setPointerCapture(e.pointerId);e.preventDefault()};
